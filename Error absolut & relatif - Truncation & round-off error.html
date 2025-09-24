@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multimedia Interaktif - Metode Numerik: Error Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'navy': '#1e3a8a',
+                        'gold': '#fbbf24',
+                        'crimson': '#dc2626'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .btn-glow {
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+        }
+        .btn-glow:hover {
+            box-shadow: 0 0 30px rgba(251, 191, 36, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-6 shadow-lg">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold mb-2">📊 Metode Numerik</h1>
+                    <p class="text-blue-200 text-lg">Error Absolut & Relatif - Truncation & Round-off Error</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-sm text-blue-200">Dikembangkan oleh:</p>
+                    <p class="font-semibold text-gold">Dinar Riaddin, M.Pd</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex min-h-screen">
+        <!-- Sidebar Menu -->
+        <aside class="w-80 bg-white shadow-xl border-r-4 border-gold">
+            <div class="p-6">
+                <h2 class="text-xl font-bold text-navy mb-6 text-center">📚 Menu Pembelajaran</h2>
+                
+                <nav class="space-y-4">
+                    <button onclick="showSection('materi')" class="menu-btn w-full flex items-center p-4 bg-navy text-white rounded-lg hover:bg-blue-800 transition-all duration-300 btn-glow">
+                        <span class="text-2xl mr-4">📖</span>
+                        <span class="font-semibold">Materi</span>
+                    </button>
+                    
+                    <button onclick="showSection('simulasi')" class="menu-btn w-full flex items-center p-4 bg-gold text-navy rounded-lg hover:bg-yellow-500 transition-all duration-300">
+                        <span class="text-2xl mr-4">🔬</span>
+                        <span class="font-semibold">Simulasi</span>
+                    </button>
+                    
+                    <button onclick="showSection('latihan')" class="menu-btn w-full flex items-center p-4 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-all duration-300">
+                        <span class="text-2xl mr-4">✏️</span>
+                        <span class="font-semibold">Latihan</span>
+                    </button>
+                    
+                    <button onclick="showSection('penugasan')" class="menu-btn w-full flex items-center p-4 bg-crimson text-white rounded-lg hover:bg-red-700 transition-all duration-300">
+                        <span class="text-2xl mr-4">📝</span>
+                        <span class="font-semibold">Penugasan</span>
+                    </button>
+                </nav>
+
+                <!-- Problem Based Learning Info -->
+                <div class="mt-8 p-4 bg-blue-50 rounded-lg border-l-4 border-navy">
+                    <h3 class="font-bold text-navy mb-2">💡 Problem Based Learning</h3>
+                    <p class="text-sm text-gray-700">Pembelajaran berbasis masalah untuk memahami konsep error dalam komputasi numerik</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-8">
+            <!-- Welcome Section -->
+            <section id="welcome" class="content-section">
+                <div class="max-w-4xl mx-auto">
+                    <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                        <div class="text-center mb-8">
+                            <h2 class="text-4xl font-bold text-navy mb-4">🎯 Selamat Datang</h2>
+                            <p class="text-xl text-gray-600 mb-6">Multimedia Interaktif Analisis Error dalam Metode Numerik</p>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="bg-gradient-to-br from-navy to-blue-600 text-white p-6 rounded-lg">
+                                <h3 class="text-xl font-bold mb-4">🎯 Tujuan Pembelajaran</h3>
+                                <ul class="space-y-2 text-sm">
+                                    <li>• Memahami konsep error absolut dan relatif</li>
+                                    <li>• Menganalisis truncation error</li>
+                                    <li>• Mengidentifikasi round-off error</li>
+                                    <li>• Menerapkan analisis error dalam komputasi</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-gradient-to-br from-gold to-yellow-500 text-navy p-6 rounded-lg">
+                                <h3 class="text-xl font-bold mb-4">🔍 Pendekatan PBL</h3>
+                                <ul class="space-y-2 text-sm">
+                                    <li>• Identifikasi masalah error komputasi</li>
+                                    <li>• Analisis kasus nyata</li>
+                                    <li>• Simulasi interaktif</li>
+                                    <li>• Evaluasi solusi</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-8">
+                            <p class="text-gray-600 mb-4">Pilih menu di sebelah kiri untuk memulai pembelajaran</p>
+                            <div class="flex justify-center space-x-4">
+                                <span class="px-4 py-2 bg-navy text-white rounded-full text-sm">📖 Materi</span>
+                                <span class="px-4 py-2 bg-gold text-navy rounded-full text-sm">🔬 Simulasi</span>
+                                <span class="px-4 py-2 bg-green-600 text-white rounded-full text-sm">✏️ Latihan</span>
+                                <span class="px-4 py-2 bg-crimson text-white rounded-full text-sm">📝 Penugasan</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Materi Section -->
+            <section id="materi" class="content-section hidden">
+                <div class="max-w-4xl mx-auto">
+                    <div class="bg-white rounded-xl shadow-lg p-8">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-3xl font-bold text-navy flex items-center">
+                                <span class="mr-3">📖</span>Materi Pembelajaran
+                            </h2>
+                            <div class="text-sm text-gray-500">
+                                Halaman <span id="currentPage">1</span> dari <span id="totalPages">5</span>
+                            </div>
+                        </div>
+
+                        <!-- Materi Content -->
+                        <div id="materiContent" class="mb-8">
+                            <!-- Page 1 -->
+                            <div class="materi-page" data-page="1">
+                                <h3 class="text-2xl font-bold text-navy mb-4">🎯 Pengantar Analisis Error</h3>
+                                <div class="bg-blue-50 p-6 rounded-lg mb-6">
+                                    <h4 class="font-bold text-navy mb-3">💡 Masalah dalam Komputasi Numerik</h4>
+                                    <p class="text-gray-700 mb-4">Dalam komputasi numerik, kita sering menghadapi masalah ketidakakuratan hasil. Mengapa hal ini terjadi?</p>
+                                    <div class="bg-white p-4 rounded border-l-4 border-crimson">
+                                        <p class="font-semibold text-crimson">Contoh Kasus:</p>
+                                        <p class="text-sm">Ketika menghitung 1/3 dalam sistem desimal, hasilnya adalah 0.333... (tak hingga). Komputer hanya dapat menyimpan angka terbatas, sehingga terjadi error.</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700">Error dalam komputasi numerik dapat dikategorikan menjadi beberapa jenis yang akan kita pelajari secara mendalam.</p>
+                            </div>
+
+                            <!-- Page 2 -->
+                            <div class="materi-page hidden" data-page="2">
+                                <h3 class="text-2xl font-bold text-navy mb-4">📏 Error Absolut dan Error Relatif</h3>
+                                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                    <div class="bg-gold bg-opacity-20 p-6 rounded-lg">
+                                        <h4 class="font-bold text-navy mb-3">📐 Error Absolut</h4>
+                                        <p class="text-gray-700 mb-3">Error absolut adalah selisih antara nilai sebenarnya dengan nilai aproksimasi.</p>
+                                        <div class="bg-white p-3 rounded border">
+                                            <p class="font-mono text-center">E<sub>a</sub> = |x<sub>true</sub> - x<sub>approx</sub>|</p>
+                                        </div>
+                                    </div>
+                                    <div class="bg-crimson bg-opacity-20 p-6 rounded-lg">
+                                        <h4 class="font-bold text-navy mb-3">📊 Error Relatif</h4>
+                                        <p class="text-gray-700 mb-3">Error relatif adalah perbandingan error absolut terhadap nilai sebenarnya.</p>
+                                        <div class="bg-white p-3 rounded border">
+                                            <p class="font-mono text-center">E<sub>r</sub> = |E<sub>a</sub> / x<sub>true</sub>| × 100%</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-blue-50 p-4 rounded-lg">
+                                    <h5 class="font-bold text-navy mb-2">🔍 Contoh Perhitungan:</h5>
+                                    <p class="text-sm">Nilai sebenarnya π = 3.14159..., aproksimasi = 3.14</p>
+                                    <p class="text-sm">Error absolut = |3.14159 - 3.14| = 0.00159</p>
+                                    <p class="text-sm">Error relatif = (0.00159/3.14159) × 100% = 0.051%</p>
+                                </div>
+                            </div>
+
+                            <!-- Page 3 -->
+                            <div class="materi-page hidden" data-page="3">
+                                <h3 class="text-2xl font-bold text-navy mb-4">✂️ Truncation Error</h3>
+                                <div class="bg-yellow-50 p-6 rounded-lg mb-6">
+                                    <h4 class="font-bold text-navy mb-3">🎯 Definisi</h4>
+                                    <p class="text-gray-700 mb-4">Truncation error terjadi ketika kita memotong atau menghentikan suatu proses matematika yang seharusnya berlanjut tak hingga.</p>
+                                </div>
+                                
+                                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                    <div class="bg-white border-2 border-gold p-4 rounded-lg">
+                                        <h5 class="font-bold text-navy mb-2">📈 Deret Taylor</h5>
+                                        <p class="text-sm text-gray-700 mb-2">Contoh: e^x = 1 + x + x²/2! + x³/3! + ...</p>
+                                        <p class="text-sm">Jika kita hanya menggunakan 3 suku pertama, terjadi truncation error.</p>
+                                    </div>
+                                    <div class="bg-white border-2 border-crimson p-4 rounded-lg">
+                                        <h5 class="font-bold text-navy mb-2">🔢 Metode Numerik</h5>
+                                        <p class="text-sm text-gray-700 mb-2">Dalam metode Euler untuk ODE</p>
+                                        <p class="text-sm">Error terjadi karena mengabaikan suku orde tinggi dalam ekspansi Taylor.</p>
+                                    </div>
+                                </div>
+
+                                <div class="bg-red-50 p-4 rounded-lg border-l-4 border-crimson">
+                                    <h5 class="font-bold text-crimson mb-2">⚠️ Dampak Truncation Error</h5>
+                                    <ul class="text-sm text-gray-700 space-y-1">
+                                        <li>• Akurasi hasil berkurang</li>
+                                        <li>• Error bertambah seiring iterasi</li>
+                                        <li>• Mempengaruhi konvergensi algoritma</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Page 4 -->
+                            <div class="materi-page hidden" data-page="4">
+                                <h3 class="text-2xl font-bold text-navy mb-4">🔄 Round-off Error</h3>
+                                <div class="bg-red-50 p-6 rounded-lg mb-6">
+                                    <h4 class="font-bold text-navy mb-3">💻 Keterbatasan Komputer</h4>
+                                    <p class="text-gray-700 mb-4">Round-off error terjadi karena keterbatasan komputer dalam merepresentasikan bilangan real dengan presisi terbatas.</p>
+                                </div>
+
+                                <div class="space-y-4 mb-6">
+                                    <div class="bg-white border-2 border-navy p-4 rounded-lg">
+                                        <h5 class="font-bold text-navy mb-2">🔢 Representasi Floating Point</h5>
+                                        <p class="text-sm text-gray-700 mb-2">Komputer menggunakan format IEEE 754:</p>
+                                        <ul class="text-sm text-gray-600 space-y-1 ml-4">
+                                            <li>• Single precision: 32 bit (7 digit signifikan)</li>
+                                            <li>• Double precision: 64 bit (15-16 digit signifikan)</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="bg-white border-2 border-gold p-4 rounded-lg">
+                                        <h5 class="font-bold text-navy mb-2">⚡ Contoh Round-off Error</h5>
+                                        <div class="bg-gray-100 p-3 rounded font-mono text-sm">
+                                            <p>0.1 + 0.2 = 0.30000000000000004</p>
+                                            <p class="text-crimson">Bukan 0.3 seperti yang diharapkan!</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-yellow-50 p-4 rounded-lg border-l-4 border-gold">
+                                    <h5 class="font-bold text-navy mb-2">🛡️ Cara Mengurangi Round-off Error</h5>
+                                    <ul class="text-sm text-gray-700 space-y-1">
+                                        <li>• Gunakan double precision</li>
+                                        <li>• Hindari operasi dengan bilangan yang sangat berbeda magnitude</li>
+                                        <li>• Gunakan algoritma yang numerically stable</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Page 5 -->
+                            <div class="materi-page hidden" data-page="5">
+                                <h3 class="text-2xl font-bold text-navy mb-4">🎯 Strategi Pengendalian Error</h3>
+                                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                    <div class="bg-green-50 p-6 rounded-lg">
+                                        <h4 class="font-bold text-navy mb-3">✅ Best Practices</h4>
+                                        <ul class="text-sm text-gray-700 space-y-2">
+                                            <li>• Analisis error sebelum implementasi</li>
+                                            <li>• Pilih metode dengan error terkecil</li>
+                                            <li>• Monitor akumulasi error</li>
+                                            <li>• Validasi hasil dengan metode lain</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-blue-50 p-6 rounded-lg">
+                                        <h4 class="font-bold text-navy mb-3">🔧 Tools & Teknik</h4>
+                                        <ul class="text-sm text-gray-700 space-y-2">
+                                            <li>• Interval arithmetic</li>
+                                            <li>• Adaptive step size</li>
+                                            <li>• Error estimation</li>
+                                            <li>• Condition number analysis</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="bg-gradient-to-r from-navy to-blue-600 text-white p-6 rounded-lg">
+                                    <h4 class="font-bold mb-3">🏆 Kesimpulan</h4>
+                                    <p class="text-sm mb-3">Pemahaman yang baik tentang error analysis adalah kunci sukses dalam komputasi numerik. Dengan mengenali jenis-jenis error dan cara pengendaliannya, kita dapat menghasilkan solusi yang lebih akurat dan reliable.</p>
+                                    <p class="text-sm font-semibold">Selamat! Anda telah menyelesaikan materi Error Analysis. Lanjutkan ke simulasi untuk praktik langsung.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Buttons -->
+                        <div class="flex justify-between items-center">
+                            <button id="prevBtn" onclick="previousPage()" class="flex items-center px-6 py-3 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                                <span class="mr-2">⬅️</span>Back
+                            </button>
+                            <div class="flex space-x-2">
+                                <span class="w-3 h-3 rounded-full bg-navy page-indicator" data-page="1"></span>
+                                <span class="w-3 h-3 rounded-full bg-gray-300 page-indicator" data-page="2"></span>
+                                <span class="w-3 h-3 rounded-full bg-gray-300 page-indicator" data-page="3"></span>
+                                <span class="w-3 h-3 rounded-full bg-gray-300 page-indicator" data-page="4"></span>
+                                <span class="w-3 h-3 rounded-full bg-gray-300 page-indicator" data-page="5"></span>
+                            </div>
+                            <button id="nextBtn" onclick="nextPage()" class="flex items-center px-6 py-3 bg-navy text-white rounded-lg hover:bg-blue-800 transition-colors">
+                                Next<span class="ml-2">➡️</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Simulasi Section -->
+            <section id="simulasi" class="content-section hidden">
+                <div class="max-w-4xl mx-auto">
+                    <div class="bg-white rounded-xl shadow-lg p-8">
+                        <h2 class="text-3xl font-bold text-navy mb-6 flex items-center">
+                            <span class="mr-3">🔬</span>Simulasi Interaktif
+                        </h2>
+
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <!-- Error Calculator -->
+                            <div class="bg-gradient-to-br from-gold to-yellow-400 p-6 rounded-xl text-navy">
+                                <h3 class="text-xl font-bold mb-4">📊 Kalkulator Error</h3>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">Nilai Sebenarnya:</label>
+                                        <input type="number" id="trueValue" step="any" class="w-full p-3 rounded border-2 border-navy" placeholder="Masukkan nilai sebenarnya">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">Nilai Aproksimasi:</label>
+                                        <input type="number" id="approxValue" step="any" class="w-full p-3 rounded border-2 border-navy" placeholder="Masukkan nilai aproksimasi">
+                                    </div>
+                                    <button onclick="calculateError()" class="w-full bg-navy text-white py-3 rounded-lg hover:bg-blue-800 transition-colors font-semibold">
+                                        Hitung Error
+                                    </button>
+                                </div>
+                                <div id="errorResults" class="mt-4 p-4 bg-white rounded-lg hidden">
+                                    <h4 class="font-bold mb-2">Hasil Perhitungan:</h4>
+                                    <div id="errorOutput" class="text-sm space-y-1"></div>
+                                </div>
+                            </div>
+
+                            <!-- Round-off Demo -->
+                            <div class="bg-gradient-to-br from-crimson to-red-500 p-6 rounded-xl text-white">
+                                <h3 class="text-xl font-bold mb-4">🔄 Demo Round-off Error</h3>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">Operasi Matematika:</label>
+                                        <select id="operation" class="w-full p-3 rounded border-2 text-navy">
+                                            <option value="0.1+0.2">0.1 + 0.2</option>
+                                            <option value="0.3-0.1">0.3 - 0.1</option>
+                                            <option value="0.1*3">0.1 × 3</option>
+                                            <option value="1/3">1 ÷ 3</option>
+                                        </select>
+                                    </div>
+                                    <button onclick="demonstrateRoundoff()" class="w-full bg-white text-crimson py-3 rounded-lg hover:bg-gray-100 transition-colors font-semibold">
+                                        Jalankan Demo
+                                    </button>
+                                </div>
+                                <div id="roundoffResults" class="mt-4 p-4 bg-white bg-opacity-20 rounded-lg hidden">
+                                    <h4 class="font-bold mb-2">Hasil Demo:</h4>
+                                    <div id="roundoffOutput" class="text-sm space-y-1"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Taylor Series Visualization -->
+                        <div class="mt-8 bg-blue-50 p-6 rounded-xl">
+                            <h3 class="text-xl font-bold text-navy mb-4">📈 Visualisasi Truncation Error (Deret Taylor)</h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-semibold text-navy mb-2">Fungsi: e^x</label>
+                                    <label class="block text-sm font-semibold text-navy mb-2">Nilai x:</label>
+                                    <input type="number" id="xValue" step="0.1" value="1" class="w-full p-3 rounded border-2 border-navy mb-4">
+                                    <label class="block text-sm font-semibold text-navy mb-2">Jumlah Suku Taylor:</label>
+                                    <input type="range" id="taylorTerms" min="1" max="10" value="3" class="w-full mb-2">
+                                    <span class="text-sm text-gray-600">Suku: <span id="termCount">3</span></span>
+                                    <button onclick="calculateTaylor()" class="w-full mt-4 bg-navy text-white py-3 rounded-lg hover:bg-blue-800 transition-colors">
+                                        Hitung Aproksimasi
+                                    </button>
+                                </div>
+                                <div id="taylorResults" class="bg-white p-4 rounded-lg">
+                                    <h4 class="font-bold text-navy mb-2">Hasil Aproksimasi:</h4>
+                                    <div id="taylorOutput" class="text-sm space-y-2">
+                                        <p>Pilih nilai x dan jumlah suku, lalu klik "Hitung Aproksimasi"</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Latihan Section -->
+            <section id="latihan" class="content-section hidden">
+                <div class="max-w-4xl mx-auto">
+                    <div class="bg-white rounded-xl shadow-lg p-8">
+                        <h2 class="text-3xl font-bold text-navy mb-6 flex items-center">
+                            <span class="mr-3">✏️</span>Latihan Soal
+                        </h2>
+
+                        <div id="quizContainer">
+                            <div class="mb-6">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h3 class="text-xl font-semibold text-navy">Soal <span id="questionNumber">1</span> dari 5</h3>
+                                    <div class="text-sm text-gray-500">Skor: <span id="score">0</span>/5</div>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                                    <div id="progressBar" class="bg-green-600 h-2 rounded-full transition-all duration-300" style="width: 20%"></div>
+                                </div>
+                            </div>
+
+                            <div id="questionContainer" class="mb-8">
+                                <!-- Questions will be loaded here -->
+                            </div>
+
+                            <div class="flex justify-between">
+                                <button id="prevQuestion" onclick="previousQuestion()" class="px-6 py-3 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors disabled:opacity-50" disabled>
+                                    ⬅️ Sebelumnya
+                                </button>
+                                <button id="nextQuestion" onclick="nextQuestion()" class="px-6 py-3 bg-navy text-white rounded-lg hover:bg-blue-800 transition-colors">
+                                    Selanjutnya ➡️
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="quizResults" class="hidden">
+                            <div class="text-center">
+                                <h3 class="text-2xl font-bold text-navy mb-4">🎉 Latihan Selesai!</h3>
+                                <div class="bg-gradient-to-r from-green-500 to-green-600 text-white p-6 rounded-xl mb-6">
+                                    <p class="text-xl mb-2">Skor Akhir: <span id="finalScore" class="font-bold">0</span>/5</p>
+                                    <p id="scoreMessage" class="text-sm"></p>
+                                </div>
+                                <button onclick="restartQuiz()" class="px-8 py-3 bg-navy text-white rounded-lg hover:bg-blue-800 transition-colors">
+                                    🔄 Ulangi Latihan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Penugasan Section -->
+            <section id="penugasan" class="content-section hidden">
+                <div class="max-w-4xl mx-auto">
+                    <div class="bg-white rounded-xl shadow-lg p-8">
+                        <h2 class="text-3xl font-bold text-navy mb-6 flex items-center">
+                            <span class="mr-3">📝</span>Penugasan - Soal Error
+                        </h2>
+
+                        <div class="bg-gradient-to-r from-crimson to-red-500 text-white p-6 rounded-xl mb-8">
+                            <h3 class="text-xl font-bold mb-2">🎯 Tujuan Penugasan</h3>
+                            <p>Menerapkan konsep analisis error dalam menyelesaikan masalah komputasi numerik nyata menggunakan pendekatan Problem Based Learning.</p>
+                        </div>
+
+                        <div class="space-y-8">
+                            <!-- Soal 1 -->
+                            <div class="bg-blue-50 p-6 rounded-xl border-l-4 border-navy">
+                                <h4 class="text-lg font-bold text-navy mb-3">📊 Soal 1: Analisis Error dalam Perhitungan Bunga Majemuk</h4>
+                                <div class="bg-white p-4 rounded-lg mb-4">
+                                    <p class="text-gray-700 mb-3"><strong>Konteks:</strong> Sebuah bank menggunakan sistem komputer untuk menghitung bunga majemuk nasabah. Formula yang digunakan adalah A = P(1 + r)^n.</p>
+                                    <p class="text-gray-700 mb-3"><strong>Data:</strong> P = Rp 10.000.000, r = 0.05 (5% per tahun), n = 10 tahun</p>
+                                    <p class="text-gray-700"><strong>Masalah:</strong> Sistem komputer menggunakan presisi terbatas dan membulatkan hasil ke 2 desimal.</p>
+                                </div>
+                                <div class="space-y-3">
+                                    <p class="font-semibold text-navy">Tugas Anda:</p>
+                                    <ol class="list-decimal list-inside space-y-2 text-sm text-gray-700 ml-4">
+                                        <li>Hitung nilai sebenarnya A dengan presisi tinggi</li>
+                                        <li>Hitung nilai A yang dibulatkan ke 2 desimal</li>
+                                        <li>Tentukan error absolut dan error relatif</li>
+                                        <li>Analisis dampak error terhadap nasabah</li>
+                                    </ol>
+                                </div>
+                                <div class="mt-4">
+                                    <textarea class="w-full p-4 border-2 border-gray-300 rounded-lg" rows="4" placeholder="Tuliskan jawaban Anda untuk Soal 1..."></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Soal 2 -->
+                            <div class="bg-yellow-50 p-6 rounded-xl border-l-4 border-gold">
+                                <h4 class="text-lg font-bold text-navy mb-3">🔬 Soal 2: Truncation Error dalam Metode Numerik</h4>
+                                <div class="bg-white p-4 rounded-lg mb-4">
+                                    <p class="text-gray-700 mb-3"><strong>Konteks:</strong> Seorang engineer menggunakan deret Taylor untuk menghitung sin(x) dalam sistem kontrol otomatis.</p>
+                                    <p class="text-gray-700 mb-3"><strong>Formula:</strong> sin(x) = x - x³/3! + x⁵/5! - x⁷/7! + ...</p>
+                                    <p class="text-gray-700"><strong>Kondisi:</strong> x = π/4, sistem hanya menggunakan 4 suku pertama</p>
+                                </div>
+                                <div class="space-y-3">
+                                    <p class="font-semibold text-navy">Tugas Anda:</p>
+                                    <ol class="list-decimal list-inside space-y-2 text-sm text-gray-700 ml-4">
+                                        <li>Hitung sin(π/4) menggunakan 4 suku pertama deret Taylor</li>
+                                        <li>Bandingkan dengan nilai sebenarnya sin(π/4)</li>
+                                        <li>Hitung truncation error yang terjadi</li>
+                                        <li>Prediksi berapa suku yang diperlukan untuk error < 0.001</li>
+                                    </ol>
+                                </div>
+                                <div class="mt-4">
+                                    <textarea class="w-full p-4 border-2 border-gray-300 rounded-lg" rows="4" placeholder="Tuliskan jawaban Anda untuk Soal 2..."></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Soal 3 -->
+                            <div class="bg-red-50 p-6 rounded-xl border-l-4 border-crimson">
+                                <h4 class="text-lg font-bold text-navy mb-3">💻 Soal 3: Round-off Error dalam Operasi Berulang</h4>
+                                <div class="bg-white p-4 rounded-lg mb-4">
+                                    <p class="text-gray-700 mb-3"><strong>Konteks:</strong> Sebuah program melakukan operasi penjumlahan berulang: hasil = 0.1 + 0.1 + 0.1 + ... (1000 kali)</p>
+                                    <p class="text-gray-700 mb-3"><strong>Harapan:</strong> Hasil seharusnya = 100.0</p>
+                                    <p class="text-gray-700"><strong>Realita:</strong> Komputer menghasilkan 99.99999999999986</p>
+                                </div>
+                                <div class="space-y-3">
+                                    <p class="font-semibold text-navy">Tugas Anda:</p>
+                                    <ol class="list-decimal list-inside space-y-2 text-sm text-gray-700 ml-4">
+                                        <li>Jelaskan mengapa terjadi perbedaan hasil</li>
+                                        <li>Hitung error absolut dan relatif</li>
+                                        <li>Usulkan 2 strategi untuk mengurangi error ini</li>
+                                        <li>Analisis dampak jika operasi dilakukan 1 juta kali</li>
+                                    </ol>
+                                </div>
+                                <div class="mt-4">
+                                    <textarea class="w-full p-4 border-2 border-gray-300 rounded-lg" rows="4" placeholder="Tuliskan jawaban Anda untuk Soal 3..."></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Soal Bonus -->
+                            <div class="bg-green-50 p-6 rounded-xl border-l-4 border-green-600">
+                                <h4 class="text-lg font-bold text-navy mb-3">🏆 Soal Bonus: Studi Kasus Komprehensif</h4>
+                                <div class="bg-white p-4 rounded-lg mb-4">
+                                    <p class="text-gray-700 mb-3"><strong>Konteks:</strong> Anda diminta merancang sistem perhitungan untuk aplikasi GPS yang menghitung jarak menggunakan formula Haversine.</p>
+                                    <p class="text-gray-700"><strong>Tantangan:</strong> Sistem harus akurat hingga 1 meter untuk jarak hingga 1000 km.</p>
+                                </div>
+                                <div class="space-y-3">
+                                    <p class="font-semibold text-navy">Tugas Anda:</p>
+                                    <ol class="list-decimal list-inside space-y-2 text-sm text-gray-700 ml-4">
+                                        <li>Identifikasi sumber-sumber error potensial</li>
+                                        <li>Usulkan strategi pengendalian error</li>
+                                        <li>Rancang prosedur validasi akurasi</li>
+                                        <li>Buat rekomendasi implementasi</li>
+                                    </ol>
+                                </div>
+                                <div class="mt-4">
+                                    <textarea class="w-full p-4 border-2 border-gray-300 rounded-lg" rows="5" placeholder="Tuliskan jawaban Anda untuk Soal Bonus..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Section -->
+                        <div class="mt-8 bg-gradient-to-r from-navy to-blue-600 text-white p-6 rounded-xl">
+                            <h3 class="text-xl font-bold mb-4">📤 Pengumpulan Tugas</h3>
+                            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <p class="text-sm mb-3"><strong>Kriteria Penilaian:</strong></p>
+                                    <ul class="text-sm space-y-1">
+                                        <li>• Ketepatan perhitungan (30%)</li>
+                                        <li>• Analisis error (25%)</li>
+                                        <li>• Pemahaman konsep (25%)</li>
+                                        <li>• Solusi dan rekomendasi (20%)</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <p class="text-sm mb-3"><strong>Batas Waktu:</strong> 1 minggu dari tanggal pemberian</p>
+                                    <p class="text-sm mb-3"><strong>Format:</strong> Jawaban tertulis + perhitungan manual</p>
+                                    <p class="text-sm mb-3"><strong>Email Dosen:</strong> dinar.riaddin@iainambon.ac.id</p>
+                                </div>
+                            </div>
+
+                            <!-- Form Pengumpulan -->
+                            <div class="bg-white bg-opacity-10 p-6 rounded-lg">
+                                <h4 class="font-bold mb-4">📝 Form Pengumpulan Tugas</h4>
+                                <div class="grid md:grid-cols-2 gap-4 mb-4">
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">Nama Lengkap:</label>
+                                        <input type="text" id="studentName" class="w-full p-3 rounded border-2 text-navy" placeholder="Masukkan nama lengkap Anda" required>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">NIM:</label>
+                                        <input type="text" id="studentNIM" class="w-full p-3 rounded border-2 text-navy" placeholder="Masukkan NIM Anda" required>
+                                    </div>
+                                </div>
+                                <div class="grid md:grid-cols-2 gap-4 mb-4">
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">Kelas:</label>
+                                        <select id="studentClass" class="w-full p-3 rounded border-2 text-navy" required>
+                                            <option value="">Pilih Kelas</option>
+                                            <option value="Metode Numerik A">Metode Numerik A</option>
+                                            <option value="Metode Numerik B">Metode Numerik B</option>
+                                            <option value="Metode Numerik C">Metode Numerik C</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">Email Mahasiswa:</label>
+                                        <input type="email" id="studentEmail" class="w-full p-3 rounded border-2 text-navy" placeholder="email@example.com" required>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="block text-sm font-semibold mb-2">Catatan Tambahan (Opsional):</label>
+                                    <textarea id="additionalNotes" class="w-full p-3 rounded border-2 text-navy" rows="3" placeholder="Catatan atau keterangan tambahan..."></textarea>
+                                </div>
+                                <button onclick="submitAssignment()" class="w-full bg-gold text-navy py-3 rounded-lg hover:bg-yellow-400 transition-colors font-semibold">
+                                    📧 Kirim Tugas ke Dosen
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Global variables
+        let currentMateriPage = 1;
+        const totalMateriPages = 5;
+        let currentQuizQuestion = 0;
+        let quizScore = 0;
+        let selectedAnswers = [];
+
+        // Quiz questions
+        const quizQuestions = [
+            {
+                question: "Apa yang dimaksud dengan error absolut?",
+                options: [
+                    "Perbandingan error dengan nilai sebenarnya",
+                    "Selisih antara nilai sebenarnya dengan nilai aproksimasi", 
+                    "Error yang terjadi karena pembulatan",
+                    "Error yang terjadi karena pemotongan deret"
+                ],
+                correct: 1,
+                explanation: "Error absolut adalah selisih mutlak antara nilai sebenarnya dengan nilai aproksimasi: |x_true - x_approx|"
+            },
+            {
+                question: "Round-off error terjadi karena:",
+                options: [
+                    "Keterbatasan komputer dalam merepresentasikan bilangan real",
+                    "Pemotongan deret tak hingga",
+                    "Kesalahan dalam algoritma",
+                    "Kesalahan input data"
+                ],
+                correct: 0,
+                explanation: "Round-off error terjadi karena komputer memiliki presisi terbatas dalam menyimpan bilangan real (floating point representation)"
+            },
+            {
+                question: "Jika nilai sebenarnya = 3.14159 dan aproksimasi = 3.14, maka error relatif adalah:",
+                options: [
+                    "0.00159",
+                    "0.051%",
+                    "0.159%", 
+                    "1.59%"
+                ],
+                correct: 1,
+                explanation: "Error relatif = |Error absolut / Nilai sebenarnya| × 100% = |0.00159 / 3.14159| × 100% = 0.051%"
+            },
+            {
+                question: "Truncation error dalam deret Taylor terjadi ketika:",
+                options: [
+                    "Komputer membulatkan hasil perhitungan",
+                    "Kita menghentikan deret pada suku tertentu",
+                    "Terjadi overflow dalam perhitungan",
+                    "Input data tidak akurat"
+                ],
+                correct: 1,
+                explanation: "Truncation error terjadi ketika kita memotong atau menghentikan deret tak hingga (seperti deret Taylor) pada suku tertentu"
+            },
+            {
+                question: "Cara terbaik untuk mengurangi round-off error adalah:",
+                options: [
+                    "Menggunakan algoritma yang lebih cepat",
+                    "Mengurangi jumlah iterasi",
+                    "Menggunakan double precision dan algoritma numerically stable",
+                    "Menggunakan komputer yang lebih canggih"
+                ],
+                correct: 2,
+                explanation: "Round-off error dapat dikurangi dengan menggunakan presisi yang lebih tinggi (double precision) dan algoritma yang numerically stable"
+            }
+        ];
+
+        // Navigation functions
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            // Update menu button states
+            document.querySelectorAll('.menu-btn').forEach(btn => {
+                btn.classList.remove('btn-glow');
+            });
+            
+            // Add glow to active button
+            event.target.classList.add('btn-glow');
+            
+            // Initialize section-specific content
+            if (sectionId === 'latihan') {
+                initializeQuiz();
+            }
+        }
+
+        // Materi navigation
+        function nextPage() {
+            if (currentMateriPage < totalMateriPages) {
+                currentMateriPage++;
+                updateMateriPage();
+            }
+        }
+
+        function previousPage() {
+            if (currentMateriPage > 1) {
+                currentMateriPage--;
+                updateMateriPage();
+            }
+        }
+
+        function updateMateriPage() {
+            // Hide all pages
+            document.querySelectorAll('.materi-page').forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            // Show current page
+            document.querySelector(`[data-page="${currentMateriPage}"]`).classList.remove('hidden');
+            
+            // Update page indicator
+            document.getElementById('currentPage').textContent = currentMateriPage;
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentMateriPage === 1;
+            document.getElementById('nextBtn').disabled = currentMateriPage === totalMateriPages;
+            
+            if (currentMateriPage === totalMateriPages) {
+                document.getElementById('nextBtn').innerHTML = 'Selesai <span class="ml-2">✅</span>';
+            } else {
+                document.getElementById('nextBtn').innerHTML = 'Next<span class="ml-2">➡️</span>';
+            }
+            
+            // Update page indicators
+            document.querySelectorAll('.page-indicator').forEach((indicator, index) => {
+                if (index + 1 === currentMateriPage) {
+                    indicator.classList.remove('bg-gray-300');
+                    indicator.classList.add('bg-navy');
+                } else {
+                    indicator.classList.remove('bg-navy');
+                    indicator.classList.add('bg-gray-300');
+                }
+            });
+        }
+
+        // Simulasi functions
+        function calculateError() {
+            const trueValue = parseFloat(document.getElementById('trueValue').value);
+            const approxValue = parseFloat(document.getElementById('approxValue').value);
+            
+            if (isNaN(trueValue) || isNaN(approxValue)) {
+                alert('Mohon masukkan nilai yang valid!');
+                return;
+            }
+            
+            const absoluteError = Math.abs(trueValue - approxValue);
+            const relativeError = Math.abs(absoluteError / trueValue) * 100;
+            
+            const resultsDiv = document.getElementById('errorResults');
+            const outputDiv = document.getElementById('errorOutput');
+            
+            outputDiv.innerHTML = `
+                <p><strong>Error Absolut:</strong> ${absoluteError.toFixed(6)}</p>
+                <p><strong>Error Relatif:</strong> ${relativeError.toFixed(4)}%</p>
+                <p><strong>Interpretasi:</strong> ${relativeError < 1 ? 'Error sangat kecil (< 1%)' : relativeError < 5 ? 'Error dapat diterima (< 5%)' : 'Error cukup besar (≥ 5%)'}</p>
+            `;
+            
+            resultsDiv.classList.remove('hidden');
+        }
+
+        function demonstrateRoundoff() {
+            const operation = document.getElementById('operation').value;
+            let result, expected, explanation;
+            
+            switch(operation) {
+                case '0.1+0.2':
+                    result = 0.1 + 0.2;
+                    expected = 0.3;
+                    explanation = 'Operasi sederhana yang menunjukkan keterbatasan floating point';
+                    break;
+                case '0.3-0.1':
+                    result = 0.3 - 0.1;
+                    expected = 0.2;
+                    explanation = 'Pengurangan yang menghasilkan error representasi';
+                    break;
+                case '0.1*3':
+                    result = 0.1 * 3;
+                    expected = 0.3;
+                    explanation = 'Perkalian dengan bilangan desimal';
+                    break;
+                case '1/3':
+                    result = 1/3;
+                    expected = 0.333333333333333;
+                    explanation = 'Pembagian yang menghasilkan bilangan berulang';
+                    break;
+            }
+            
+            const error = Math.abs(result - expected);
+            
+            const resultsDiv = document.getElementById('roundoffResults');
+            const outputDiv = document.getElementById('roundoffOutput');
+            
+            outputDiv.innerHTML = `
+                <p><strong>Operasi:</strong> ${operation}</p>
+                <p><strong>Hasil Komputer:</strong> ${result}</p>
+                <p><strong>Hasil Diharapkan:</strong> ${expected}</p>
+                <p><strong>Error:</strong> ${error.toExponential(3)}</p>
+                <p><strong>Penjelasan:</strong> ${explanation}</p>
+            `;
+            
+            resultsDiv.classList.remove('hidden');
+        }
+
+        function calculateTaylor() {
+            const x = parseFloat(document.getElementById('xValue').value);
+            const terms = parseInt(document.getElementById('taylorTerms').value);
+            
+            let taylorSum = 0;
+            let factorial = 1;
+            
+            // Calculate Taylor series for e^x
+            for (let n = 0; n < terms; n++) {
+                if (n > 0) factorial *= n;
+                taylorSum += Math.pow(x, n) / factorial;
+            }
+            
+            const trueValue = Math.exp(x);
+            const error = Math.abs(trueValue - taylorSum);
+            const relativeError = (error / trueValue) * 100;
+            
+            const outputDiv = document.getElementById('taylorOutput');
+            outputDiv.innerHTML = `
+                <p><strong>Nilai x:</strong> ${x}</p>
+                <p><strong>Jumlah suku:</strong> ${terms}</p>
+                <p><strong>Aproksimasi Taylor:</strong> ${taylorSum.toFixed(8)}</p>
+                <p><strong>Nilai sebenarnya e^x:</strong> ${trueValue.toFixed(8)}</p>
+                <p><strong>Truncation Error:</strong> ${error.toFixed(8)}</p>
+                <p><strong>Error Relatif:</strong> ${relativeError.toFixed(4)}%</p>
+                <div class="mt-2 p-2 bg-blue-100 rounded text-xs">
+                    <strong>Catatan:</strong> Semakin banyak suku yang digunakan, semakin kecil truncation error
+                </div>
+            `;
+        }
+
+        // Update term count display
+        document.getElementById('taylorTerms').addEventListener('input', function() {
+            document.getElementById('termCount').textContent = this.value;
+        });
+
+        // Quiz functions
+        function initializeQuiz() {
+            currentQuizQuestion = 0;
+            quizScore = 0;
+            selectedAnswers = new Array(quizQuestions.length).fill(null);
+            document.getElementById('quizContainer').classList.remove('hidden');
+            document.getElementById('quizResults').classList.add('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const question = quizQuestions[currentQuizQuestion];
+            const container = document.getElementById('questionContainer');
+            
+            container.innerHTML = `
+                <div class="bg-blue-50 p-6 rounded-lg mb-6">
+                    <h4 class="text-lg font-semibold text-navy mb-4">${question.question}</h4>
+                    <div class="space-y-3">
+                        ${question.options.map((option, index) => `
+                            <label class="flex items-center p-3 bg-white rounded-lg border-2 border-gray-200 hover:border-navy cursor-pointer transition-colors">
+                                <input type="radio" name="answer" value="${index}" class="mr-3" ${selectedAnswers[currentQuizQuestion] === index ? 'checked' : ''}>
+                                <span>${option}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            // Update question number and progress
+            document.getElementById('questionNumber').textContent = currentQuizQuestion + 1;
+            document.getElementById('progressBar').style.width = `${((currentQuizQuestion + 1) / quizQuestions.length) * 100}%`;
+            
+            // Update navigation buttons
+            document.getElementById('prevQuestion').disabled = currentQuizQuestion === 0;
+            
+            if (currentQuizQuestion === quizQuestions.length - 1) {
+                document.getElementById('nextQuestion').textContent = 'Selesai 🏁';
+            } else {
+                document.getElementById('nextQuestion').textContent = 'Selanjutnya ➡️';
+            }
+            
+            // Add event listeners to radio buttons
+            document.querySelectorAll('input[name="answer"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    selectedAnswers[currentQuizQuestion] = parseInt(this.value);
+                });
+            });
+        }
+
+        function nextQuestion() {
+            if (currentQuizQuestion < quizQuestions.length - 1) {
+                currentQuizQuestion++;
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuizQuestion > 0) {
+                currentQuizQuestion--;
+                loadQuestion();
+            }
+        }
+
+        function finishQuiz() {
+            // Calculate score
+            quizScore = 0;
+            selectedAnswers.forEach((answer, index) => {
+                if (answer === quizQuestions[index].correct) {
+                    quizScore++;
+                }
+            });
+            
+            // Show results
+            document.getElementById('quizContainer').classList.add('hidden');
+            document.getElementById('quizResults').classList.remove('hidden');
+            document.getElementById('finalScore').textContent = quizScore;
+            
+            let message = '';
+            if (quizScore === 5) {
+                message = '🏆 Sempurna! Anda menguasai materi dengan sangat baik!';
+            } else if (quizScore >= 4) {
+                message = '👏 Bagus sekali! Pemahaman Anda sudah sangat baik!';
+            } else if (quizScore >= 3) {
+                message = '👍 Cukup baik! Pelajari kembali beberapa konsep.';
+            } else {
+                message = '📚 Perlu belajar lebih giat. Ulangi materi dan coba lagi!';
+            }
+            
+            document.getElementById('scoreMessage').textContent = message;
+        }
+
+        function restartQuiz() {
+            initializeQuiz();
+        }
+
+        // Assignment function
+        function submitAssignment() {
+            // Validasi form data mahasiswa
+            const studentName = document.getElementById('studentName').value.trim();
+            const studentNIM = document.getElementById('studentNIM').value.trim();
+            const studentClass = document.getElementById('studentClass').value;
+            const studentEmail = document.getElementById('studentEmail').value.trim();
+            
+            if (!studentName || !studentNIM || !studentClass || !studentEmail) {
+                alert('⚠️ Mohon lengkapi data diri Anda (Nama, NIM, Kelas, dan Email) sebelum mengirim tugas!');
+                return;
+            }
+            
+            // Validasi jawaban tugas
+            const textareas = document.querySelectorAll('#penugasan textarea');
+            let allFilled = true;
+            let answers = [];
+            
+            textareas.forEach((textarea, index) => {
+                if (textarea.value.trim() === '') {
+                    allFilled = false;
+                } else {
+                    answers.push({
+                        soal: index + 1,
+                        jawaban: textarea.value.trim()
+                    });
+                }
+            });
+            
+            if (!allFilled) {
+                alert('⚠️ Mohon lengkapi semua jawaban soal sebelum mengumpulkan tugas!');
+                return;
+            }
+            
+            // Prepare email content
+            const additionalNotes = document.getElementById('additionalNotes').value.trim();
+            const currentDate = new Date().toLocaleDateString('id-ID', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            let emailBody = `Assalamu'alaikum Wr. Wb.%0D%0A%0D%0A`;
+            emailBody += `Dengan hormat,%0D%0A`;
+            emailBody += `Saya yang bertanda tangan di bawah ini:%0D%0A%0D%0A`;
+            emailBody += `Nama: ${studentName}%0D%0A`;
+            emailBody += `NIM: ${studentNIM}%0D%0A`;
+            emailBody += `Kelas: ${studentClass}%0D%0A`;
+            emailBody += `Email: ${studentEmail}%0D%0A%0D%0A`;
+            emailBody += `Dengan ini mengumpulkan tugas mata kuliah Metode Numerik dengan topik "Error Absolut & Relatif - Truncation & Round-off Error" yang dikumpulkan pada ${currentDate}.%0D%0A%0D%0A`;
+            
+            // Add answers to email
+            emailBody += `=== JAWABAN TUGAS ===%0D%0A%0D%0A`;
+            
+            const soalTitles = [
+                'Soal 1: Analisis Error dalam Perhitungan Bunga Majemuk',
+                'Soal 2: Truncation Error dalam Metode Numerik', 
+                'Soal 3: Round-off Error dalam Operasi Berulang',
+                'Soal Bonus: Studi Kasus Komprehensif'
+            ];
+            
+            answers.forEach((answer, index) => {
+                emailBody += `${soalTitles[index] || `Soal ${answer.soal}`}:%0D%0A`;
+                emailBody += `${answer.jawaban.replace(/\n/g, '%0D%0A')}%0D%0A%0D%0A`;
+            });
+            
+            if (additionalNotes) {
+                emailBody += `=== CATATAN TAMBAHAN ===%0D%0A`;
+                emailBody += `${additionalNotes.replace(/\n/g, '%0D%0A')}%0D%0A%0D%0A`;
+            }
+            
+            emailBody += `Demikian tugas ini saya kumpulkan. Mohon bimbingan dan penilaiannya.%0D%0A%0D%0A`;
+            emailBody += `Terima kasih atas perhatian Bapak.%0D%0A%0D%0A`;
+            emailBody += `Wassalamu'alaikum Wr. Wb.%0D%0A%0D%0A`;
+            emailBody += `Hormat saya,%0D%0A`;
+            emailBody += `${studentName}%0D%0A`;
+            emailBody += `NIM: ${studentNIM}`;
+            
+            // Create email subject
+            const emailSubject = `[TUGAS] Metode Numerik - Error Analysis - ${studentName} (${studentNIM})`;
+            
+            // Create mailto link
+            const mailtoLink = `mailto:dinar.riaddin@iainambon.ac.id?subject=${encodeURIComponent(emailSubject)}&body=${emailBody}`;
+            
+            // Show confirmation dialog
+            const confirmMessage = `📧 Tugas akan dikirim ke email dosen:\n\n` +
+                                 `Kepada: dinar.riaddin@iainambon.ac.id\n` +
+                                 `Dari: ${studentName} (${studentNIM})\n` +
+                                 `Kelas: ${studentClass}\n\n` +
+                                 `Apakah Anda yakin ingin mengirim tugas ini?`;
+            
+            if (confirm(confirmMessage)) {
+                // Open email client
+                window.open(mailtoLink, '_blank');
+                
+                // Show success message
+                setTimeout(() => {
+                    alert(`✅ Email tugas telah disiapkan!\n\n` +
+                          `📧 Silakan kirim email yang telah terbuka di aplikasi email Anda.\n` +
+                          `📝 Pastikan semua jawaban sudah benar sebelum mengirim.\n` +
+                          `⏰ Batas pengumpulan: 1 minggu dari tanggal pemberian tugas.\n\n` +
+                          `Terima kasih atas partisipasi Anda dalam pembelajaran!`);
+                }, 1000);
+            }
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show welcome section by default
+            showSection('welcome');
+            
+            // Initialize materi page
+            updateMateriPage();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'983dc959830b7082',t:'MTc1ODY2OTc3Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
